@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TMCd7Pp3kaPlOzRnnDttZ1t1RtkJyUwAFOC5u8m9NEU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in Obsidian</title>
+<style>body{font:16px system-ui,sans-serif;margin:2em;max-width:40em;line-height:1.5}code{font-size:1.05em;word-break:break-all}</style>
+</head>
+<body>
+<p id="msg">Opening the note in Obsidian. This works on PROMETHEUS only; anywhere else, copy the name below.</p>
+<p><code id="name"></code></p>
+<script>
+(function () {
+  "use strict";
+  var VAULT = "9fc837d7925c8a2e";
+  var PATTERN = /^brain\/(?:inbox\/(?:processed\/)?|research\/|projects\/(?:career|evergreen|new\-dawn|doomsday\-funzone)\/notes\/)[A-Za-z0-9._ -]+\.md$/;
+  if (window.top !== window.self) { return; }
+  var msg = document.getElementById("msg");
+  var shown = document.getElementById("name");
+  var rel = null;
+  try { rel = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { rel = null; }
+  if (rel === null || !PATTERN.test(rel) || rel.indexOf("..") !== -1 || /(^|\/)\./.test(rel)) {
+    msg.textContent = "This link doesn't name a note Sol opens. Nothing was opened.";
+    return;
+  }
+  shown.textContent = rel;
+  window.location.replace("obsidian://open?vault=" + encodeURIComponent(VAULT) +
+                          "&file=" + encodeURIComponent(rel));
+})();
+</script>
+</body>
+</html>
